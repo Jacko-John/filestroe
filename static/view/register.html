@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>用户注册</title>
+    <link rel="stylesheet" href="/assets/css/login-register.css" />
+  </head>
+  <body>
+    <div class="register-container">
+      <h2>用户注册</h2>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="username">用户名</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        <div class="form-group">
+          <label for="password">密码</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        <button type="submit">注册</button>
+      </form>
+      <div class="links">
+        <a href="login">已有账号？去登录</a>
+      </div>
+    </div>
+    
+    <!-- 消息弹窗 -->
+    <div id="messageModalContainer"></div>
+
+    <script src="/assets/js/utils.js"></script>
+    <script src="/assets/components/message-modal.js"></script>
+    <script src="/assets/js/register.js"></script>
+    
+    <script>
+      // 初始化组件
+      const messageModal = new MessageModalComponent('messageModalContainer');
+      
+      // 页面加载完成后初始化注册功能
+      document.addEventListener('DOMContentLoaded', function() {
+        initializeRegister();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文件上传 - 文件管理系统</title>
+    <link rel="stylesheet" href="/assets/css/style.css" />
+  </head>
+  <body>
+    <!-- 错误提示弹窗 -->
+    <div id="messageModalContainer"></div>
+
+    <div class="container">
+      <!-- 左侧边栏 - 用户信息 -->
+      <div class="sidebar">
+        <h2>文件管理系统</h2>
+        <div id="userInfoContainer" class="user-info"></div>
+        <div id="navLinksContainer"></div>
+      </div>
+
+      <!-- 右侧主体内容 - 文件上传 -->
+      <div class="main-content">
+        <div class="header">
+          <h1>文件上传</h1>
+        </div>
+
+        <!-- 上传区域 -->
+        <div class="section">
+          <h2>上传文件</h2>
+          <div class="upload-area" id="uploadArea">
+            <p>拖拽文件到此处或点击选择文件</p>
+            <button class="btn btn-primary" id="selectFileBtn">选择文件</button>
+          </div>
+          <!-- 隐藏的文件输入元素 -->
+          <input type="file" id="fileInput" style="display: none" />
+          <button class="btn btn-success" id="instantUploadBtn">秒传</button>
+          <button class="btn btn-primary" id="uploadBtn">上传</button>
+          <div id="progressContainer" style="display: none">
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="progressBar">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 引入组件和工具 -->
+    <script src="/assets/js/utils.js"></script>
+    <script src="/assets/components/user-info.js"></script>
+    <script src="/assets/components/nav-links.js"></script>
+    <script src="/assets/components/message-modal.js"></script>
+    <!-- 引入 hash-wasm 库 -->
+    <script src="/assets/js/hash-wasm.js"></script>
+    <script src="/assets/js/sha1.js"></script>
+    <script src="/assets/js/file-upload.js"></script>
+
+    <script>
+      // 初始化组件
+      const messageModal = new MessageModalComponent("messageModalContainer");
+      const userInfo = new UserInfoComponent("userInfoContainer");
+      const navLinks = new NavLinksComponent("navLinksContainer", "upload");
+
+      // 页面加载时校验登录并获取用户信息
+      window.onload = function () {
+        if (!checkLogin()) return;
+
+        getUserInfo(function (data) {
+          userInfo.update(data);
+        });
+      };
+
+      // 页面加载完成后初始化上传区域事件
+      document.addEventListener("DOMContentLoaded", function () {
+        setupUploadArea();
+      });
+    </script>
+  </body>
+</html>

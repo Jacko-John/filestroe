@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文件列表 - 文件管理系统</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <!-- 错误提示弹窗 -->
+  <div id="messageModalContainer"></div>
+  
+  <div class="container">
+    <!-- 左侧边栏 - 用户信息 -->
+    <div class="sidebar">
+      <h2>文件管理系统</h2>
+      <div id="userInfoContainer" class="user-info"></div>
+      <div id="navLinksContainer"></div>
+    </div>
+    
+    <!-- 右侧主体内容 - 文件操作 -->
+    <div class="main-content">
+      <div class="header">
+        <h1>文件列表</h1>
+      </div>
+      
+      <!-- 文件列表部分 -->
+      <div class="section">
+        <h2>文件列表</h2>
+        <button class="btn btn-primary" onclick="refreshFileList()">刷新文件列表</button>
+        <ul id="fileList"></ul>
+        <div class="pagination-info" id="paginationInfo"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 引入组件和工具 -->
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/components/user-info.js"></script>
+  <script src="/assets/components/nav-links.js"></script>
+  <script src="/assets/components/message-modal.js"></script>
+  <script src="/assets/js/file-list.js"></script>
+  
+  <script>
+    // 初始化组件
+    const messageModal = new MessageModalComponent('messageModalContainer');
+    const userInfo = new UserInfoComponent('userInfoContainer');
+    const navLinks = new NavLinksComponent('navLinksContainer', 'index');
+    
+    // 分页相关变量
+    let pageSize = 10;
+    let lastCreateTime = "";
+    let lastId = 0;
+    let currentPageFiles = []; // 存储当前页面的文件数据
+    
+    // 页面加载时校验登录并获取文件列表
+    window.onload = function () {
+      if (!checkLogin()) return;
+      
+      getUserInfo(function(data) {
+        userInfo.update(data);
+      });
+      
+      listFiles();
+    };
+  </script>
+</body>
+</html>
